@@ -3,7 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#173e36">
+  <meta name="theme-color" content="#224a38">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="img/favicon-32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
   <title>La Gévraisière · Guide Touristique</title>
   <style>
     :root {
@@ -43,12 +46,13 @@
       .grid { grid-template-columns: 1fr 1fr; }
     }
   </style>
+  <link rel="stylesheet" href="brand.css">
 </head>
 <body>
-  <header class="header">
-    <a href="index.html">← Accueil</a>
-    <div class="brand">La Gévraisière</div>
-  </header>
+  <nav class="brandbar" aria-label="Navigation">
+    <a class="brand-home" href="index.html"><img src="img/logo-lockup.png" width="900" height="249" alt="La Gévraisière · Accueil"></a>
+    <a class="back" href="index.html">← Accueil</a>
+  </nav>
 
   <main>
     <h1>Guide Touristique</h1>
@@ -109,5 +113,6 @@
       </article>
     </div>
   </main>
+  <script src="site.js"></script>
 </body>
 </html>

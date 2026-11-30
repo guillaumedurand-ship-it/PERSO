@@ -1,17 +1,30 @@
-const CACHE_NAME = 'gevraisiere-v3';
+// Chemins relatifs à l'emplacement de sw.js : le site fonctionne hors ligne
+// qu'il soit servi à la racine ou sous un sous-dossier (GitHub Pages).
+const CACHE_NAME = 'gevraisiere-v4';
 const ASSETS_TO_CACHE = [
-  '/',
-  '/index.html',
-  '/gevraisiere.html',
-  '/checkout-quizz.html',
-  '/tourism.html',
-  '/chat-mode.html',
-  '/checkout-options.html',
-  '/histoire.html',
-  '/manifest.webmanifest',
-  '/new-index.png',
-  '/garden-weather.js',
-  '/hero-image.jpg'
+  './',
+  './index.html',
+  './checkout-options.html',
+  './gevraisiere.html',
+  './checkout-quizz.html',
+  './chat-mode.html',
+  './tourism.html',
+  './histoire.html',
+  './brand.css',
+  './site.js',
+  './checklist-data.js',
+  './garden-weather.js',
+  './manifest.webmanifest',
+  './img/hero.jpg',
+  './img/logo-lockup.png',
+  './img/logo-lockup-light.png',
+  './img/deer.png',
+  './img/deer-light.png',
+  './img/icon-192.png',
+  './img/icon-512.png',
+  './img/icon-maskable-512.png',
+  './img/apple-touch-icon.png',
+  './img/favicon-32.png'
 ];
 
 self.addEventListener('install', (event) => {
@@ -24,37 +37,36 @@ self.addEventListener('install', (event) => {
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(
-    caches.keys().then((cacheNames) => {
-      return Promise.all(
-        cacheNames.map((cacheName) => {
-          if (cacheName !== CACHE_NAME) {
-            return caches.delete(cacheName);
-          }
-        })
-      );
-    }).then(() => self.clients.claim())
+    caches.keys()
+      .then((names) => Promise.all(names.filter((n) => n !== CACHE_NAME).map((n) => caches.delete(n))))
+      .then(() => self.clients.claim())
   );
 });
 
+// Stale-while-revalidate pour les fichiers du site.
+// Les requêtes vers d'autres domaines (API météo, Google Maps) ne passent pas
+// par le cache : une météo périmée affichée hors ligne serait trompeuse.
 self.addEventListener('fetch', (event) => {
-  if (event.request.method !== 'GET') return;
+  const { request } = event;
+  if (request.method !== 'GET') return;
+  if (new URL(request.url).origin !== self.location.origin) return;
 
   event.respondWith(
-    caches.match(event.request)
-      .then((cachedResponse) => {
-        const fetchPromise = fetch(event.request).then((networkResponse) => {
-          if (networkResponse && networkResponse.status === 200) {
-            const responseClone = networkResponse.clone();
-            caches.open(CACHE_NAME).then((cache) => {
-              cache.put(event.request, responseClone);
-            });
+    caches.match(request, { ignoreSearch: true }).then((cached) => {
+      const network = fetch(request)
+        .then((response) => {
+          if (response && response.status === 200) {
+            const copy = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
           }
-          return networkResponse;
-        }).catch(() => {
-          // Fallback if offline and not in cache, though basic assets should be.
+          return response;
+        })
+        .catch(() => {
+          if (cached) return cached;
+          if (request.mode === 'navigate') return caches.match('./index.html');
+          return Response.error();
         });
-
-        return cachedResponse || fetchPromise;
-      })
+      return cached || network;
+    })
   );
 });

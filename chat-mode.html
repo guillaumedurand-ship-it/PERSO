@@ -3,7 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#173e36">
+  <meta name="theme-color" content="#224a38">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="img/favicon-32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
   <title>La Gévraisière · Mode Assistant</title>
   <style>
     :root {
@@ -15,19 +18,19 @@
     * { box-sizing:border-box; }
     body {
       margin:0; height: 100vh; display: flex; flex-direction: column;
-      color:var(--ink); background:#f4f6f3;
+      color:var(--ink);
       font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
     }
     .header {
       display:flex; align-items:center; justify-content:space-between;
-      padding:15px 20px; background:var(--forest); color: #fff;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.1); z-index: 10;
+      gap:12px; padding:12px 20px; background:var(--paper); color:var(--forest);
+      border-bottom:1px solid var(--page-line); box-shadow:0 2px 10px rgba(34,74,56,.06); z-index:10;
     }
-    .header .brand { font-size:1rem; font-weight:800; }
-    .header .home { color: #d6e6cc; text-decoration: none; font-size: 0.9rem; font-weight: 600; }
+    .header .brand { display:block; line-height:0; } .header .brand img { width:auto; height:30px; }
+    .header .home { color: var(--forest); text-decoration: none; font-size: 0.9rem; font-weight: 600; }
     .header .restart {
-      padding:6px 12px; border:1px solid #ffffff55; border-radius:8px;
-      color:#fff; background:transparent; cursor:pointer; font-weight:600; font-size: 0.85rem;
+      padding:6px 12px; border:1px solid var(--page-line); border-radius:8px;
+      color:var(--forest); background:transparent; cursor:pointer; font-weight:600; font-size: 0.85rem;
     }
 
     .chat-container {
@@ -89,11 +92,12 @@
     @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
     @keyframes blink { 0% { opacity: 0.2; } 20% { opacity: 1; } 100% { opacity: 0.2; } }
   </style>
+  <link rel="stylesheet" href="brand.css">
 </head>
 <body>
   <header class="header">
-    <a href="index.html" class="home">← Accueil</a>
-    <div class="brand">La Gévraisière</div>
+    <a href="checkout-options.html" class="home">← Modes</a>
+    <a class="brand" href="index.html"><img src="img/logo-lockup.png" width="900" height="249" alt="La Gévraisière · Accueil"></a>
     <button class="restart" id="reset">Reset</button>
   </header>
 
@@ -107,15 +111,9 @@
     <button class="answer na" data-answer="na" disabled>— N/A</button>
   </div>
 
+  <script src="checklist-data.js"></script>
   <script>
-    const groups=[
-      ['Salles de bains','🛁',['Récupérer le linge humide','Vider les poubelles des SdB']],
-      ['Chambres','🛏️',['Tirer les lits du mur','Retirer les draps des lits (à valider avec Maman)','Fermer les Velux (incluant celui de la salle de bains)']],
-      ['Salon','🛋️',['Enlever les cendres de la cheminée','Couvrir les 3 canapés']],
-      ['Extérieur','🌿',["Ranger les outils Makita à l'intérieur de la maison ou dans l’atelier","Ranger la plancha (dans l'atelier)","Vérifier l'appentis (ne rien laisser dehors)","Fermer l'atelier (et laisser la clé dans la cuisine)"]],
-      ['Cuisine','🍽️',['Vider cafetière Nespresso','Vider le frigo','Faire une photo du frigo','Laisser le lave-vaisselle ouvert',"Couvrir l'électroménager avec leur housse",'Ne pas laisser de pain et de nourriture dans la cuisine ! (souris)','Sortir les poubelles','Couper le chauffe-eau au compteur (baisser le bouton « chauffe-eau »)']],
-      ['Check final','🔐',['Vérifier les radiateurs (mode auto/maison)','Fermer les volets (avec les barres)','Fermer aussi le volet des WC !','Mettre les protections sur les portes','Fermer la porte du séjour à clefs',"Fermer la porte d'entrée à clefs",'Régler le programme de chauffage sur l’app Voltalis (Guiom)']]
-    ];
+    const groups = CHECKLIST_GROUPS;
     const questions=groups.flatMap(([category,icon,items])=>items.map(text=>({category,icon,text})));
     const key='gevraisiere-chat-quiz';
 
@@ -294,5 +292,6 @@
     // Start
     initChat();
   </script>
+  <script src="site.js"></script>
 </body>
 </html>

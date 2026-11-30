@@ -1,0 +1,3 @@
+# Fichiers locaux à ne pas versionner
+*.log
+.DS_Store
