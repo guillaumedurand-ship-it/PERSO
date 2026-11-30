@@ -157,6 +157,7 @@
       main { padding-top: 40px; }
       .mode-list { grid-template-columns: 1fr 1fr; }
       .mode-card { min-height: 285px; }
+      .mode-card.featured { grid-column: 1 / -1; min-height: 0; }
       .mode-heading { align-items: flex-start; }
     }
   </style>
@@ -175,6 +176,15 @@
     </p>
 
     <section class="mode-list" aria-label="Choisir un mode de checklist">
+      <a class="mode-card featured" href="chat-mode.html">
+        <div class="mode-heading">
+          <span class="mode-icon" aria-hidden="true">💬</span>
+          <h2>Mode Assistant</h2>
+          <span class="arrow" aria-hidden="true">→</span>
+        </div>
+        <p>Une conversation guidée avec la maison, comme par SMS.</p>
+        <span class="tag">Interface conversationnelle</span>
+      </a>
       <a class="mode-card" href="gevraisiere.html">
         <div class="mode-heading">
           <span class="mode-icon" aria-hidden="true">☑️</span>
@@ -195,15 +205,6 @@
         <span class="tag">Toutes les étapes, une par une</span>
       </a>
 
-      <a class="mode-card" href="chat-mode.html">
-        <div class="mode-heading">
-          <span class="mode-icon" aria-hidden="true">💬</span>
-          <h2>Mode Assistant</h2>
-          <span class="arrow" aria-hidden="true">→</span>
-        </div>
-        <p>Une conversation guidée avec la maison, comme par SMS.</p>
-        <span class="tag">Interface conversationnelle</span>
-      </a>
     </section>
 
   </main>
