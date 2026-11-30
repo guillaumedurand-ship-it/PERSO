@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Gevraisière">
+  <meta name="theme-color" content="#f3eee2">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="img/favicon-32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <title>La Gevraisière · Balade</title>
+  <script>(function(){var t;try{t=localStorage.getItem('gevraisiere-theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)})()</script>
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="brand.css">
+  <style>
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+    body { min-height: 100vh; margin: 0; font-family: var(--sans); -webkit-tap-highlight-color: transparent; }
+    main { width: min(calc(100% - 32px), 800px); margin: 0 auto; padding: 22px 0 24px; }
+
+    .eyebrow { margin: 0 0 8px; color: var(--terracotta); font-size: .76rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+    h1 { margin: 0; font-family: var(--serif); font-size: clamp(2rem, 8vw, 3rem); line-height: 1.05; color: var(--forest); }
+    .lede { margin: 10px 0 18px; color: var(--muted); font-size: 1.02rem; line-height: 1.5; }
+
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 0 0 16px; padding: 0; list-style: none; }
+    .stats li { padding: 10px 8px; border: 1px solid var(--line); border-radius: 16px; background: var(--paper); text-align: center; }
+    .stats strong { display: block; font-family: var(--serif); font-size: 1.35rem; color: var(--ink); font-variant-numeric: tabular-nums; }
+    .stats span { color: var(--muted); font-size: .76rem; font-weight: 700; }
+
+    /* Carte */
+    .map-wrap { position: relative; margin: 0 -16px; }
+    #map { height: min(62vh, 520px); min-height: 320px; background: var(--paper-2); }
+    @media (min-width: 640px) { .map-wrap { margin: 0; } #map { border-radius: 22px; border: 1px solid var(--line); box-shadow: var(--shadow-soft); } }
+    html[data-theme="dark"] .leaflet-tile-pane { filter: brightness(.78) contrast(1.08) saturate(.85); }
+    .map-tools { position: absolute; z-index: 500; left: 12px; bottom: 12px; display: flex; gap: 8px; }
+    .map-btn {
+      display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px;
+      border: 1px solid var(--line); border-radius: 999px; color: var(--forest); background: var(--paper);
+      box-shadow: var(--shadow); font: inherit; font-size: .9rem; font-weight: 800; cursor: pointer; touch-action: manipulation;
+    }
+    .map-btn svg { width: 18px; height: 18px; }
+    .map-btn.icon-only { width: 44px; padding: 0; justify-content: center; }
+    .map-btn[aria-pressed="true"] { color: #fff; border-color: #2f7bd8; background: #2f7bd8; }
+    .geo-status { min-height: 1.4em; margin: 10px 2px 0; color: var(--muted); font-size: .88rem; line-height: 1.4; }
+
+    .dir-arrow span { display: block; width: 18px; height: 18px; color: #fff; font-size: 11px; line-height: 18px; text-align: center; border-radius: 50%; background: #c0602f; box-shadow: 0 1px 3px rgba(0,0,0,.35); }
+    .poi-pin { display: grid; place-items: center; border: 3px solid #fff; border-radius: 50%; background: var(--forest-deep); color: #fff; font-weight: 800; font-size: 16px; box-shadow: 0 2px 6px rgba(0,0,0,.35); }
+    .leaflet-container { font: inherit; }
+    .leaflet-popup-content { font-size: .92rem; line-height: 1.4; }
+    html[data-theme="dark"] .leaflet-popup-content-wrapper, html[data-theme="dark"] .leaflet-popup-tip { background: var(--paper); color: var(--ink); }
+    html[data-theme="dark"] .leaflet-bar a, html[data-theme="dark"] .leaflet-control-layers { background: var(--paper); color: var(--ink); border-color: var(--line); }
+    .leaflet-control-layers-toggle { width: 40px !important; height: 40px !important; }
+    html[data-theme="dark"] .leaflet-control-attribution { background: rgba(26,38,32,.8); color: var(--muted); }
+    html[data-theme="dark"] .leaflet-control-attribution a { color: var(--forest); }
+
+    /* Sections */
+    .section-title { margin: 30px 4px 10px; display: flex; align-items: center; gap: 10px; color: var(--muted); font-family: var(--serif); font-size: 1.05rem; font-style: italic; font-weight: 400; }
+    .section-title::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+    .panel { padding: 18px; border: 1px solid var(--line); border-radius: 22px; background: var(--paper); box-shadow: var(--shadow-soft); }
+    .panel p { margin: 0 0 12px; color: var(--ink); line-height: 1.55; }
+    .panel p:last-child { margin-bottom: 0; }
+    .panel a { color: var(--forest); font-weight: 700; }
+    .muted { color: var(--muted); }
+
+    .walk-weather { display: flex; flex-wrap: wrap; gap: 8px; }
+    .walk-weather span { padding: 8px 12px; border-radius: 999px; background: var(--paper-2); font-size: .9rem; }
+    .walk-weather .warn { flex-basis: 100%; border-radius: 14px; color: #8f2d2d; background: #fbe9e6; }
+    html[data-theme="dark"] .walk-weather .warn { color: #f3c2b8; background: #3a2220; }
+
+    .poi-list { margin: 0 0 14px; padding: 0; list-style: none; display: grid; gap: 10px; }
+    .poi-list li { display: grid; grid-template-columns: 34px 1fr; gap: 12px; align-items: start; line-height: 1.45; }
+    .poi-num { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--sage); font-weight: 800; color: var(--forest); }
+
+    #profile { display: block; width: 100%; height: auto; }
+    #profile .area { fill: color-mix(in srgb, var(--forest) 16%, transparent); }
+    #profile .line { fill: none; stroke: var(--forest); stroke-width: 2; stroke-linejoin: round; }
+    #profile text { fill: var(--muted); font-size: 11px; font-family: var(--sans); }
+    .profile-caption { margin: 6px 0 0 !important; color: var(--muted) !important; font-size: .85rem; }
+
+    .actions { display: grid; gap: 10px; }
+    .action {
+      display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 18px;
+      border: 1px solid var(--line); border-radius: 16px; color: var(--forest); background: var(--paper-2);
+      font: inherit; font-weight: 800; text-decoration: none; cursor: pointer; touch-action: manipulation;
+    }
+    .action.primary { color: var(--on-forest); border-color: var(--forest-deep); background: var(--forest-deep); }
+    .action:disabled { opacity: .6; cursor: progress; }
+    .action svg { width: 20px; height: 20px; }
+    .offline-status { margin: 10px 2px 0 !important; color: var(--muted) !important; font-size: .86rem; }
+
+    .tips { margin: 0; padding-left: 20px; line-height: 1.55; }
+    .tips li { margin-bottom: 8px; }
+    .tips li:last-child { margin-bottom: 0; }
+  </style>
+</head>
+<body class="has-tabbar">
+  <nav class="brandbar" aria-label="Navigation">
+    <a class="brand-home" href="index.html"><img class="logo-light" src="img/logo-lockup.png" width="900" height="249" alt="La Gevraisière · Accueil"><img class="logo-dark" src="img/logo-lockup-light.png" width="900" height="249" alt="La Gevraisière · Accueil"></a>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Passer en mode sombre"><svg class="icon-moon" aria-hidden="true"><use href="img/icons.svg#i-moon"/></svg><svg class="icon-sun" aria-hidden="true"><use href="img/icons.svg#i-sun"/></svg></button>
+  </nav>
+
+  <main>
+    <p class="eyebrow">À pied depuis la maison</p>
+    <h1>La boucle de la Gevraisière</h1>
+    <p class="lede">Une balade facile, presque plate, qui part de la maison et y revient. On la fait dans le sens des aiguilles d'une montre, en partant vers le sud.</p>
+
+    <ul class="stats" aria-label="La balade en chiffres">
+      <li><strong id="stat-km">4,9 km</strong><span>boucle</span></li>
+      <li><strong id="stat-time">~1 h 15</strong><span>à pied</span></li>
+      <li><strong id="stat-climb">+18 m</strong><span>de dénivelé</span></li>
+    </ul>
+
+    <div class="map-wrap">
+      <div id="map" role="region" aria-label="Carte de la balade"></div>
+      <div class="map-tools">
+        <button class="map-btn" id="btn-locate" type="button" aria-pressed="false"><svg aria-hidden="true"><use href="img/icons.svg#i-locate"/></svg><span>Me situer</span></button>
+        <button class="map-btn icon-only" id="btn-fit" type="button" aria-label="Voir toute la boucle" title="Voir toute la boucle"><svg aria-hidden="true"><use href="img/icons.svg#i-fit"/></svg></button>
+      </div>
+    </div>
+    <p class="geo-status" id="geo-status" role="status" aria-live="polite"></p>
+
+    <h2 class="section-title">Aujourd'hui</h2>
+    <div class="panel">
+      <div class="walk-weather" id="walk-weather"><span class="muted">Chargement de la météo…</span></div>
+    </div>
+
+    <h2 class="section-title">Le parcours</h2>
+    <div class="panel">
+      <ol class="poi-list" id="poi-list"></ol>
+      <svg id="profile" role="img" aria-label="Profil d'altitude de la balade"></svg>
+      <p class="profile-caption">Profil d'altitude : la boucle reste entre 183 et 194 m.</p>
+    </div>
+
+    <h2 class="section-title">Avant de partir</h2>
+    <div class="panel">
+      <div class="actions">
+        <button class="action primary" id="btn-offline" type="button"><svg aria-hidden="true"><use href="img/icons.svg#i-map"/></svg><span>Enregistrer la carte pour le hors-ligne</span></button>
+        <a class="action" href="rando/boucle-gevraisiere.gpx" download><svg aria-hidden="true"><use href="img/icons.svg#i-download"/></svg>Télécharger le tracé (GPX)</a>
+      </div>
+      <p class="offline-status" id="offline-status" role="status" aria-live="polite">Le réseau peut être faible en chemin : enregistrez la carte à la maison, en Wi-Fi. Le fichier GPX s'ouvre dans Strava, Komoot, Visorando…</p>
+    </div>
+
+    <h2 class="section-title">Bon à savoir</h2>
+    <div class="panel">
+      <ul class="tips">
+        <li>De bonnes chaussures suffisent ; après la pluie, certains passages peuvent être boueux.</li>
+        <li>En période de chasse (de l'automne à la fin de l'hiver), restez sur les chemins et portez une couleur voyante.</li>
+        <li>Restez sur les chemins, respectez les cultures et refermez les barrières derrière vous.</li>
+        <li>Emportez un téléphone chargé. En cas d'urgence : <a href="tel:112">112</a>.</li>
+      </ul>
+    </div>
+  </main>
+
+  <nav class="tabbar" aria-label="Navigation principale">
+    <a href="index.html"><svg aria-hidden="true"><use href="img/icons.svg#i-home"/></svg>Accueil</a>
+    <a href="rando.html" aria-current="page"><svg aria-hidden="true"><use href="img/icons.svg#i-map"/></svg>Balade</a>
+    <a href="tourism.html"><svg aria-hidden="true"><use href="img/icons.svg#i-compass"/></svg>Autour</a>
+    <a href="histoire.html"><svg aria-hidden="true"><use href="img/icons.svg#i-book"/></svg>Histoire</a>
+    <a href="checkout-options.html"><svg aria-hidden="true"><use href="img/icons.svg#i-key"/></svg>Départ</a>
+  </nav>
+
+  <script src="vendor/leaflet/leaflet.js"></script>
+  <script src="rando-data.js"></script>
+  <script src="garden-weather.js"></script>
+  <script src="rando.js"></script>
+  <script src="site.js"></script>
+</body>
+</html>

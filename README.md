@@ -19,6 +19,7 @@ Site statique, sans framework ni étape de build : il suffit de servir le dossie
 | `chat-mode.html` | Mode assistant, façon conversation |
 | `tourism.html` | Guide touristique (~50 km autour) |
 | `histoire.html` | Origines et étymologie du lieu |
+| `rando.html` | Balade autour de la maison : carte IGN, position GPS, profil, carte hors ligne, GPX |
 
 ## Fichiers partagés
 
@@ -36,6 +37,11 @@ Site statique, sans framework ni étape de build : il suffit de servir le dossie
   **Pour un nouveau fichier**, l'ajouter à `ASSETS_TO_CACHE` et incrémenter
   `CACHE_NAME` (ex. `gevraisiere-v8`) pour qu'il soit disponible hors ligne.
 - `manifest.webmanifest` + `img/` : nom, icônes et visuels de l'application.
+- `rando-data.js` : tracé de la balade et **points d'intérêt**. Pour ajouter un repère
+  (point de vue, chapelle…), ajouter une ligne `{ lat, lon, title, text }` dans `pois`.
+  `rando/boucle-gevraisiere.gpx` : le même tracé à télécharger.
+- `vendor/leaflet/` : bibliothèque de carte Leaflet 1.9.4 (licence BSD), copiée dans
+  le dépôt pour fonctionner hors ligne. Fonds de carte : IGN (Géoplateforme).
 
 Les réponses aux checklists sont stockées uniquement dans le navigateur
 de chaque appareil (`localStorage`).

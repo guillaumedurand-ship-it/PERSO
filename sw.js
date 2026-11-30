@@ -1,6 +1,6 @@
 // Chemins relatifs à l'emplacement de sw.js : le site fonctionne hors ligne
 // qu'il soit servi à la racine ou sous un sous-dossier (GitHub Pages).
-const CACHE_NAME = 'gevraisiere-v9';
+const CACHE_NAME = 'gevraisiere-v10';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -25,7 +25,15 @@ const ASSETS_TO_CACHE = [
   './img/icon-maskable-512.png',
   './img/apple-touch-icon.png',
   './img/favicon-32.png',
-  './img/icons.svg'
+  './img/icons.svg',
+  './rando.html',
+  './rando.js',
+  './rando-data.js',
+  './rando/boucle-gevraisiere.gpx',
+  './vendor/leaflet/leaflet.js',
+  './vendor/leaflet/leaflet.css',
+  './vendor/leaflet/images/layers.png',
+  './vendor/leaflet/images/layers-2x.png'
 ];
 
 self.addEventListener('install', (event) => {
@@ -39,7 +47,8 @@ self.addEventListener('install', (event) => {
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys()
-      .then((names) => Promise.all(names.filter((n) => n !== CACHE_NAME).map((n) => caches.delete(n))))
+      // On garde le cache des tuiles de carte (enregistré depuis la page Balade)
+      .then((names) => Promise.all(names.filter((n) => n !== CACHE_NAME && n !== TILE_CACHE).map((n) => caches.delete(n))))
       .then(() => self.clients.claim())
   );
 });
@@ -53,11 +62,22 @@ self.addEventListener('activate', (event) => {
 // Les requêtes vers d'autres domaines (API météo, Google Maps) ne passent pas
 // par le cache : une météo périmée affichée hors ligne serait trompeuse.
 const NETWORK_TIMEOUT_MS = 4000;
+const TILE_CACHE = 'gevraisiere-tiles-v1';
+const TILE_HOST = 'data.geopf.fr';
 
 self.addEventListener('fetch', (event) => {
   const { request } = event;
   if (request.method !== 'GET') return;
   const url = new URL(request.url);
+  // Tuiles de carte IGN : depuis le cache si elles y sont (carte hors ligne),
+  // sinon depuis le réseau, en les gardant pour la prochaine fois.
+  if (url.hostname === TILE_HOST) {
+    event.respondWith(caches.open(TILE_CACHE).then((cache) => cache.match(request.url).then((hit) => hit || fetch(request).then((res) => {
+      if (res && (res.ok || res.type === 'opaque')) cache.put(request.url, res.clone());
+      return res;
+    }))));
+    return;
+  }
   if (url.origin !== self.location.origin) return;
 
   const isImage = request.destination === 'image' || /\.(png|jpe?g|webp|svg|ico)$/i.test(url.pathname);
