@@ -3,9 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Cache-Control" content="no-store, max-age=0">
-  <meta name="theme-color" content="#173e36">
+  <meta name="theme-color" content="#224a38">
   <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="img/favicon-32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
   <title>Histoire de La Gévraisière</title>
   <style>
     :root {
@@ -100,14 +101,18 @@
     }
 
     @media (min-width: 620px) {
-      main { padding-top: 68px; }
+      main { padding-top: 40px; }
       .chapter { padding: 40px; }
     }
   </style>
+  <link rel="stylesheet" href="brand.css">
 </head>
 <body>
+  <nav class="brandbar" aria-label="Navigation">
+    <a class="brand-home" href="index.html"><img src="img/logo-lockup.png" width="900" height="249" alt="La Gévraisière · Accueil"></a>
+    <a class="back" href="index.html">← Accueil</a>
+  </nav>
   <main>
-    <a href="index.html" class="back-link">← Fermer / Retour à l'accueil</a>
     <p class="eyebrow">Un peu d'histoire</p>
     <h1>Aux origines de<br>La Gévraisière</h1>
 
@@ -136,11 +141,6 @@
     </div>
   </main>
   <script>
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('/sw.js');
-      });
-    }
     // Handle Escape key to go back
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
@@ -148,5 +148,6 @@
       }
     });
   </script>
+  <script src="site.js"></script>
 </body>
 </html>

@@ -18,7 +18,7 @@ const LON = 1.0506;
 
 async function fetchWeather() {
   try {
-    const response = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${LAT}&longitude=${LON}&current=temperature_2m&daily=temperature_2m_min&timezone=Europe%2FBerlin&forecast_days=3`);
+    const response = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${LAT}&longitude=${LON}&current=temperature_2m&daily=temperature_2m_min&timezone=Europe%2FParis&forecast_days=3`);
     if (!response.ok) throw new Error('Weather API failed');
     return await response.json();
   } catch (error) {

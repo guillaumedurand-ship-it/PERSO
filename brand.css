@@ -1,0 +1,51 @@
+/* Identité visuelle commune à toutes les pages.
+   Chargée après les styles propres à chaque page pour harmoniser
+   la palette sur le vert du logo et le papier de l'aquarelle. */
+:root {
+  --forest: #224a38;
+  --forest-light: #2f6450;
+  --pine: #2f5e4a;
+  --paper: #fffdf8;
+  --ink: #1f3329;
+  --muted: #65716a;
+  --page: #f6f3ec;
+  --page-line: #e4dfd2;
+}
+
+body {
+  background:
+    radial-gradient(circle at 0 0, #e8eee2 0, transparent 42%),
+    linear-gradient(180deg, #f8f5ee, #f2eee5);
+}
+
+/* Barre de marque en haut des pages secondaires */
+.brandbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: min(calc(100% - 32px), 800px);
+  margin: 0 auto;
+  padding: 16px 0 0;
+}
+.brandbar.wide { width: min(1180px, calc(100% - 28px)); }
+.brandbar .brand-home { display: block; line-height: 0; border-radius: 8px; }
+.brandbar .brand-home img { width: auto; height: clamp(32px, 8vw, 44px); }
+.brandbar .back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border: 1px solid var(--page-line);
+  border-radius: 999px;
+  color: var(--forest);
+  background: var(--paper);
+  font-size: .88rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background .15s ease;
+}
+.brandbar .back:hover { background: #eef2ea; }
+.brandbar a:focus-visible { outline: 3px solid #e4b748; outline-offset: 3px; }
+.brandbar.narrow { width: min(760px, calc(100% - 28px)); }
