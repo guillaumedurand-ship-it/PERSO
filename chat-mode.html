@@ -8,10 +8,11 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Gévraisière">
   <meta name="format-detection" content="telephone=no">
-  <meta name="theme-color" content="#224a38">
+  <meta name="theme-color" content="#f3eee2">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="img/favicon-32.png" sizes="32x32">
   <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <script>(function(){var t;try{t=localStorage.getItem('gevraisiere-theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)})()</script>
   <title>La Gévraisière · Mode Assistant</title>
   <style>
     :root {
@@ -137,7 +138,7 @@
 <body>
   <header class="header">
     <a href="checkout-options.html" class="home">← Modes</a>
-    <a class="brand" href="index.html"><img src="img/logo-lockup.png" width="900" height="249" alt="La Gévraisière · Accueil"></a>
+    <a class="brand" href="index.html"><img class="logo-light" src="img/logo-lockup.png" width="900" height="249" alt="La Gévraisière · Accueil"><img class="logo-dark" src="img/logo-lockup-light.png" width="900" height="249" alt="La Gévraisière · Accueil"></a>
     <button class="restart" id="reset">Recommencer</button>
     <div class="progress" role="progressbar" aria-label="Progression" aria-valuemin="0" id="progress"><i id="bar"></i></div>
   </header>

@@ -1,6 +1,6 @@
 // Chemins relatifs à l'emplacement de sw.js : le site fonctionne hors ligne
 // qu'il soit servi à la racine ou sous un sous-dossier (GitHub Pages).
-const CACHE_NAME = 'gevraisiere-v7';
+const CACHE_NAME = 'gevraisiere-v8';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -24,7 +24,8 @@ const ASSETS_TO_CACHE = [
   './img/icon-512.png',
   './img/icon-maskable-512.png',
   './img/apple-touch-icon.png',
-  './img/favicon-32.png'
+  './img/favicon-32.png',
+  './img/icons.svg'
 ];
 
 self.addEventListener('install', (event) => {

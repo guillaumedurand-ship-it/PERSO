@@ -7,10 +7,11 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Gévraisière">
-  <meta name="theme-color" content="#224a38">
+  <meta name="theme-color" content="#f3eee2">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="img/favicon-32.png" sizes="32x32">
   <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <script>(function(){var t;try{t=localStorage.getItem('gevraisiere-theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)})()</script>
   <title>La Gévraisière · Quiz de départ</title>
   <style>
     :root { --forest:#173e36; --pine:#28604f; --paper:#fffdf8; --ink:#18332e; --muted:#67776f; --line:#d8dfd6; --green:#21824b; --green-soft:#e2f5e8; --red:#bd3f3e; --yellow:#946a16; --shadow:0 20px 55px rgba(23,62,54,.15); }
@@ -28,7 +29,7 @@
 </head>
 <body>
   <nav class="brandbar narrow" aria-label="Navigation">
-    <a class="brand-home" href="index.html"><img src="img/logo-lockup.png" width="900" height="249" alt="La Gévraisière · Accueil"></a>
+    <a class="brand-home" href="index.html"><img class="logo-light" src="img/logo-lockup.png" width="900" height="249" alt="La Gévraisière · Accueil"><img class="logo-dark" src="img/logo-lockup-light.png" width="900" height="249" alt="La Gévraisière · Accueil"></a>
     <a class="back" href="checkout-options.html">← Modes de départ</a>
   </nav>
   <main class="shell">
