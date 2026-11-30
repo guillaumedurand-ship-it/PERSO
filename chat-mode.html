@@ -6,14 +6,14 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <meta name="apple-mobile-web-app-title" content="Gévraisière">
+  <meta name="apple-mobile-web-app-title" content="Gevraisière">
   <meta name="format-detection" content="telephone=no">
   <meta name="theme-color" content="#f3eee2">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="img/favicon-32.png" sizes="32x32">
   <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
   <script>(function(){var t;try{t=localStorage.getItem('gevraisiere-theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)})()</script>
-  <title>La Gévraisière · Mode Assistant</title>
+  <title>La Gevraisière · Mode Assistant</title>
   <style>
     :root {
       --forest:#173e36; --pine:#28604f; --paper:#fffdf8; --ink:#18332e; --muted:#67776f;
@@ -138,7 +138,7 @@
 <body>
   <header class="header">
     <a href="checkout-options.html" class="home">← Modes</a>
-    <a class="brand" href="index.html"><img class="logo-light" src="img/logo-lockup.png" width="900" height="249" alt="La Gévraisière · Accueil"><img class="logo-dark" src="img/logo-lockup-light.png" width="900" height="249" alt="La Gévraisière · Accueil"></a>
+    <a class="brand" href="index.html"><img class="logo-light" src="img/logo-lockup.png" width="900" height="249" alt="La Gevraisière · Accueil"><img class="logo-dark" src="img/logo-lockup-light.png" width="900" height="249" alt="La Gevraisière · Accueil"></a>
     <button class="restart" id="reset">Recommencer</button>
     <div class="progress" role="progressbar" aria-label="Progression" aria-valuemin="0" id="progress"><i id="bar"></i></div>
   </header>
@@ -233,12 +233,12 @@
       chat.innerHTML = '';
       updateProgress();
       if(current === 0) {
-        createBotMsg("👋 Bonjour ! Je suis l'assistant de La Gévraisière. Faisons le tour ensemble avant de partir.");
+        createBotMsg("👋 Bonjour ! Je suis l'assistant de La Gevraisière. Faisons le tour ensemble avant de partir.");
         askQuestion(0);
       } else {
         // Rebuild history
         let lastCategory = '';
-        createBotMsg("👋 Bonjour ! Je suis l'assistant de La Gévraisière. Faisons le tour ensemble avant de partir.");
+        createBotMsg("👋 Bonjour ! Je suis l'assistant de La Gevraisière. Faisons le tour ensemble avant de partir.");
 
         for(let i=0; i<current; i++) {
           const item = questions[i];
