@@ -2,7 +2,11 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Gévraisière">
   <meta name="theme-color" content="#224a38">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="img/favicon-32.png" sizes="32x32">
@@ -29,7 +33,7 @@
   </nav>
   <main class="shell">
     <div class="top"><div class="brand">Rituel de départ · Mode guidé</div><button class="restart" id="reset">Recommencer</button></div>
-    <div class="progress" aria-label="Progression"><i id="bar"></i></div><div class="progress-line"><span id="position">Question 1 sur 26</span><span id="categoryName"></span></div>
+    <div class="progress" aria-label="Progression"><i id="bar"></i></div><div class="progress-line"><span id="position">Question 1</span><span id="categoryName"></span></div>
     <section class="card" id="questionCard">
       <div class="category"><span class="icon" id="icon" aria-hidden="true"></span><span id="category"></span></div>
       <h1 id="question"></h1>
@@ -40,7 +44,7 @@
   <script src="checklist-data.js"></script>
   <script>
     const groups = CHECKLIST_GROUPS;
-    const questions=groups.flatMap(([category,icon,items])=>items.map(text=>({category,icon,text}))), key='gevraisiere-checkout-quiz';
+    const questions=groups.flatMap(([category,icon,items])=>items.map(text=>({category,icon,text}))), key='gevraisiere-checkout-quiz-'+CHECKLIST_STORAGE_VERSION;
     let answers=JSON.parse(localStorage.getItem(key)||'{}'), current=0;
     const card=document.querySelector('#questionCard'), result=document.querySelector('#result'), question=document.querySelector('#question'), category=document.querySelector('#category'), icon=document.querySelector('#icon'), categoryName=document.querySelector('#categoryName'), position=document.querySelector('#position'), bar=document.querySelector('#bar'), previous=document.querySelector('#previous');
     function save(){localStorage.setItem(key,JSON.stringify(answers));}

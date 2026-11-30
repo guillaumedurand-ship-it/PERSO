@@ -2,7 +2,11 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Gévraisière">
   <meta name="theme-color" content="#224a38">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="img/favicon-32.png" sizes="32x32">
@@ -38,7 +42,7 @@
       <p class="eyebrow">Maison de campagne · Rituel de départ</p>
       <h1>La Gévraisière,<br>fermée en douceur.</h1>
       <p class="intro">Faites votre tour de maison et touchez un grand bouton pour chaque point : <strong>OK</strong>, <strong>KO</strong> ou <strong>N/A</strong>.</p>
-      <div class="status"><div class="badge"><strong id="total">0 / 26</strong> points traités</div><div class="progress-track" aria-label="Progression"><i id="bar"></i></div></div>
+      <div class="status"><div class="badge"><strong id="total">0</strong> points traités</div><div class="progress-track" aria-label="Progression"><i id="bar"></i></div></div>
     </header>
     <div class="content">
       <aside class="actions" aria-label="Actions de la checklist">
@@ -53,7 +57,7 @@
   <script>
     const groups = CHECKLIST_GROUPS;
     const list=document.querySelector('#checklist'), total=document.querySelector('#total'), bar=document.querySelector('#bar'), asideText=document.querySelector('#asideText'), allDone=document.querySelector('#allDone');
-    const saved=JSON.parse(localStorage.getItem('gevraisiere-checklist-v2')||'{}'); let index=0;
+    const saved=JSON.parse(localStorage.getItem('gevraisiere-checklist-'+CHECKLIST_STORAGE_VERSION)||'{}'); let index=0;
     groups.forEach(([title,icon,items])=>{ const section=document.createElement('section'); section.innerHTML=`<div class="section-top"><div class="room-title"><span class="room-icon" aria-hidden="true">${icon}</span><h2>${title}</h2></div><span class="count">0 / ${items.length} traités</span></div><div class="items"></div>`; const container=section.querySelector('.items'); items.forEach(text=>{const id=`task-${index++}`, state=saved[id]||''; const task=document.createElement('article'); task.className='task'; task.dataset.id=id; task.dataset.state=state; task.innerHTML=`<span class="task-name">${text}</span><div class="choices" role="group" aria-label="État : ${text}"><button class="choice ok" data-state="ok" aria-pressed="${state==='ok'}">✓ OK</button><button class="choice ko" data-state="ko" aria-pressed="${state==='ko'}">✕ KO</button><button class="choice na" data-state="na" aria-pressed="${state==='na'}">— N/A</button></div>`; container.append(task);}); list.append(section); });
     function update() {
       const tasks = [...document.querySelectorAll('.task')];
@@ -83,7 +87,7 @@
       });
 
       const stateObj = Object.fromEntries(tasks.map(t => [t.dataset.id, t.dataset.state]));
-      localStorage.setItem('gevraisiere-checklist-v2', JSON.stringify(stateObj));
+      localStorage.setItem('gevraisiere-checklist-'+CHECKLIST_STORAGE_VERSION, JSON.stringify(stateObj));
     }
     document.addEventListener('click',e=>{const button=e.target.closest('.choice'); if(!button)return; const task=button.closest('.task'), state=button.dataset.state; task.dataset.state=task.dataset.state===state?'':state; task.querySelectorAll('.choice').forEach(b=>b.setAttribute('aria-pressed',String(task.dataset.state===b.dataset.state))); update();});
     const allTasks=document.querySelectorAll('.task'); document.querySelector('#checkAll').onclick=()=>{allTasks.forEach(t=>{t.dataset.state='ok';const c=t.lastElementChild.children;c[0].setAttribute('aria-pressed','true');c[1].setAttribute('aria-pressed','false');c[2].setAttribute('aria-pressed','false');});update();}; document.querySelector('#reset').onclick=()=>{if(confirm('Effacer tous les statuts pour une nouvelle vérification ?')){allTasks.forEach(t=>{t.dataset.state='';const c=t.lastElementChild.children;c[0].setAttribute('aria-pressed','false');c[1].setAttribute('aria-pressed','false');c[2].setAttribute('aria-pressed','false');});update();}}; update();

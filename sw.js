@@ -1,6 +1,6 @@
 // Chemins relatifs à l'emplacement de sw.js : le site fonctionne hors ligne
 // qu'il soit servi à la racine ou sous un sous-dossier (GitHub Pages).
-const CACHE_NAME = 'gevraisiere-v4';
+const CACHE_NAME = 'gevraisiere-v5';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
