@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "La Gévraisière - Compagnon",
-  "short_name": "Gévraisière",
-  "description": "Infos pratiques, météo du jardin et rituel de départ de La Gévraisière.",
+  "name": "La Gevraisière - Compagnon",
+  "short_name": "Gevraisière",
+  "description": "Infos pratiques, météo du jardin et rituel de départ de La Gevraisière.",
   "lang": "fr",
   "start_url": "./index.html",
   "scope": "./",

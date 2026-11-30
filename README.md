@@ -1,4 +1,4 @@
-# La Gévraisière · Compagnon
+# La Gevraisière · Compagnon
 
 Petite application web (PWA) pour la maison de campagne familiale :
 infos pratiques, météo du jardin, guide touristique, histoire du lieu
