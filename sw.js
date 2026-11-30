@@ -1,6 +1,6 @@
 // Chemins relatifs à l'emplacement de sw.js : le site fonctionne hors ligne
 // qu'il soit servi à la racine ou sous un sous-dossier (GitHub Pages).
-const CACHE_NAME = 'gevraisiere-v10';
+const CACHE_NAME = 'gevraisiere-v11';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -39,7 +39,9 @@ const ASSETS_TO_CACHE = [
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then((cache) => cache.addAll(ASSETS_TO_CACHE))
+      // cache: 'reload' : on télécharge depuis le serveur, jamais depuis le cache
+      // du navigateur (qui pourrait encore contenir l'ancienne version).
+      .then((cache) => cache.addAll(ASSETS_TO_CACHE.map((url) => new Request(url, { cache: 'reload' }))))
       .then(() => self.skipWaiting())
   );
 });
@@ -80,7 +82,8 @@ self.addEventListener('fetch', (event) => {
   }
   if (url.origin !== self.location.origin) return;
 
-  const isImage = request.destination === 'image' || /\.(png|jpe?g|webp|svg|ico)$/i.test(url.pathname);
+  // Le fichier d'icônes (SVG) évolue avec le site : il suit la règle « réseau d'abord ».
+  const isImage = /\.(png|jpe?g|webp|ico)$/i.test(url.pathname);
   event.respondWith(isImage ? cacheFirst(request) : networkFirst(request));
 });
 
