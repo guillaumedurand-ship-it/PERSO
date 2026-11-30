@@ -1,6 +1,6 @@
 // Chemins relatifs à l'emplacement de sw.js : le site fonctionne hors ligne
 // qu'il soit servi à la racine ou sous un sous-dossier (GitHub Pages).
-const CACHE_NAME = 'gevraisiere-v6';
+const CACHE_NAME = 'gevraisiere-v7';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -43,30 +43,66 @@ self.addEventListener('activate', (event) => {
   );
 });
 
-// Stale-while-revalidate pour les fichiers du site.
+// Deux stratégies selon le type de fichier :
+// - Pages, scripts, styles, manifeste : RÉSEAU D'ABORD. Avec une connexion,
+//   on affiche toujours la dernière version publiée (dès la 1re ouverture).
+//   Sans réseau, ou si le réseau ne répond pas en 4 s (campagne, une barre),
+//   on affiche la copie enregistrée.
+// - Images : CACHE D'ABORD (elles changent rarement), mises à jour en fond.
 // Les requêtes vers d'autres domaines (API météo, Google Maps) ne passent pas
 // par le cache : une météo périmée affichée hors ligne serait trompeuse.
+const NETWORK_TIMEOUT_MS = 4000;
+
 self.addEventListener('fetch', (event) => {
   const { request } = event;
   if (request.method !== 'GET') return;
-  if (new URL(request.url).origin !== self.location.origin) return;
+  const url = new URL(request.url);
+  if (url.origin !== self.location.origin) return;
 
-  event.respondWith(
-    caches.match(request, { ignoreSearch: true }).then((cached) => {
-      const network = fetch(request)
-        .then((response) => {
-          if (response && response.status === 200) {
-            const copy = response.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
-          }
-          return response;
-        })
-        .catch(() => {
-          if (cached) return cached;
-          if (request.mode === 'navigate') return caches.match('./index.html');
-          return Response.error();
-        });
-      return cached || network;
-    })
-  );
+  const isImage = request.destination === 'image' || /\.(png|jpe?g|webp|svg|ico)$/i.test(url.pathname);
+  event.respondWith(isImage ? cacheFirst(request) : networkFirst(request));
 });
+
+// Télécharge depuis le réseau en revalidant le cache HTTP du navigateur
+// (GitHub Pages le garde 10 min) et enregistre la copie pour le hors ligne.
+function fetchAndStore(request) {
+  return fetch(request.url, { cache: 'no-cache', credentials: 'same-origin' }).then((response) => {
+    if (response && response.ok) {
+      const copy = response.clone();
+      caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
+    }
+    return response;
+  });
+}
+
+function networkFirst(request) {
+  return new Promise((resolve) => {
+    let settled = false;
+    const finish = (response) => { if (!settled && response) { settled = true; resolve(response); } };
+    const fallback = () => caches.match(request, { ignoreSearch: true }).then((cached) => {
+      if (cached) return cached;
+      if (request.mode === 'navigate') return caches.match('./index.html');
+      return undefined;
+    });
+
+    const network = fetchAndStore(request);
+    network.then(finish).catch(() => fallback().then((cached) => finish(cached || Response.error())));
+
+    // Réseau trop lent : on montre la copie enregistrée, la nouvelle version
+    // continue de se télécharger pour la prochaine ouverture.
+    setTimeout(() => {
+      if (settled) return;
+      fallback().then((cached) => {
+        if (cached) finish(cached);
+        else network.then(finish).catch(() => finish(Response.error()));
+      });
+    }, NETWORK_TIMEOUT_MS);
+  });
+}
+
+function cacheFirst(request) {
+  return caches.match(request, { ignoreSearch: true }).then((cached) => {
+    const network = fetchAndStore(request).catch(() => cached || Response.error());
+    return cached || network;
+  });
+}

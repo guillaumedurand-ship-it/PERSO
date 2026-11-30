@@ -27,9 +27,12 @@ Site statique, sans framework ni étape de build : il suffit de servir le dossie
 - `garden-weather.js` : météo (Open-Meteo), alerte gel à 72 h et conseil du mois.
 - `brand.css` : couleurs et barre de navigation communes.
 - `site.js` : enregistrement du service worker.
-- `sw.js` : cache hors ligne. **Après une modification, incrémenter `CACHE_NAME`**
-  (ex. `gevraisiere-v5`) pour que les téléphones récupèrent la nouvelle version,
-  et ajouter à `ASSETS_TO_CACHE` tout nouveau fichier.
+- `sw.js` : cache hors ligne. Les pages, scripts et styles sont chargés depuis
+  le réseau en priorité : une modification publiée s'affiche dès la première
+  ouverture (GitHub Pages peut mettre jusqu'à ~10 min à servir la nouvelle version).
+  Sans réseau, ou s'il ne répond pas en 4 s, la copie enregistrée est affichée.
+  **Pour un nouveau fichier**, l'ajouter à `ASSETS_TO_CACHE` et incrémenter
+  `CACHE_NAME` (ex. `gevraisiere-v8`) pour qu'il soit disponible hors ligne.
 - `manifest.webmanifest` + `img/` : nom, icônes et visuels de l'application.
 
 Les réponses aux checklists sont stockées uniquement dans le navigateur
