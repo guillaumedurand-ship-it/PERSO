@@ -7,10 +7,11 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Gévraisière">
-  <meta name="theme-color" content="#224a38">
+  <meta name="theme-color" content="#f3eee2">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="img/favicon-32.png" sizes="32x32">
   <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <script>(function(){var t;try{t=localStorage.getItem('gevraisiere-theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)})()</script>
   <title>La Gévraisière · Guide Touristique</title>
   <style>
     :root {
@@ -52,10 +53,10 @@
   </style>
   <link rel="stylesheet" href="brand.css">
 </head>
-<body>
+<body class="has-tabbar">
   <nav class="brandbar" aria-label="Navigation">
-    <a class="brand-home" href="index.html"><img src="img/logo-lockup.png" width="900" height="249" alt="La Gévraisière · Accueil"></a>
-    <a class="back" href="index.html">← Accueil</a>
+    <a class="brand-home" href="index.html"><img class="logo-light" src="img/logo-lockup.png" width="900" height="249" alt="La Gévraisière · Accueil"><img class="logo-dark" src="img/logo-lockup-light.png" width="900" height="249" alt="La Gévraisière · Accueil"></a>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Passer en mode sombre"><svg class="icon-moon" aria-hidden="true"><use href="img/icons.svg#i-moon"/></svg><svg class="icon-sun" aria-hidden="true"><use href="img/icons.svg#i-sun"/></svg></button>
   </nav>
 
   <main>
@@ -117,6 +118,12 @@
       </article>
     </div>
   </main>
+  <nav class="tabbar" aria-label="Navigation principale">
+    <a href="index.html"><svg aria-hidden="true"><use href="img/icons.svg#i-home"/></svg>Accueil</a>
+    <a href="tourism.html" aria-current="page"><svg aria-hidden="true"><use href="img/icons.svg#i-compass"/></svg>Autour</a>
+    <a href="histoire.html"><svg aria-hidden="true"><use href="img/icons.svg#i-book"/></svg>Histoire</a>
+    <a href="checkout-options.html"><svg aria-hidden="true"><use href="img/icons.svg#i-key"/></svg>Départ</a>
+  </nav>
   <script src="site.js"></script>
 </body>
 </html>

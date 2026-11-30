@@ -1,24 +1,77 @@
-/* Identité visuelle commune à toutes les pages.
-   Chargée après les styles propres à chaque page pour harmoniser
-   la palette sur le vert du logo et le papier de l'aquarelle. */
+/* =========================================================================
+   La Gévraisière : identité visuelle commune
+   Chargée après les styles propres à chaque page.
+   Le thème (clair / sombre) est posé sur <html data-theme="…"> par le petit
+   script en tête de chaque page, puis basculé par site.js.
+   ========================================================================= */
+
+/* ---------- Couleurs : thème clair « lin et sous-bois » ---------- */
 :root {
+  color-scheme: light;
+  --page: #f3eee2;
+  --paper: #fffcf5;
+  --paper-2: #f8f3e7;
+  --ink: #1f3329;
+  --muted: #687064;
+  --line: #e2dac8;
+  --page-line: #e2dac8;
+  --sage: #e5eadb;
   --forest: #224a38;
   --forest-light: #2f6450;
+  --forest-deep: #224a38;
   --pine: #2f5e4a;
-  --paper: #fffdf8;
-  --ink: #1f3329;
-  --muted: #65716a;
-  --page: #f6f3ec;
-  --page-line: #e4dfd2;
+  --honey: #c48a1f;
+  --terracotta: #b4623a;
+  --on-forest: #fffaf0;
+  --tab-bg: rgba(255, 252, 245, .86);
+  --shadow: 0 14px 34px rgba(52, 44, 24, .10);
+  --shadow-soft: 0 4px 14px rgba(52, 44, 24, .07);
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Inter, sans-serif;
 }
 
+/* ---------- Thème sombre « nuit dans le Perche » ---------- */
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #111a16;
+  --paper: #1a2620;
+  --paper-2: #202e27;
+  --ink: #ece6d6;
+  --muted: #a4ad9f;
+  --line: #2f4037;
+  --page-line: #2f4037;
+  --sage: #253a2f;
+  --forest: #a9d1b4;
+  --forest-light: #94c3a2;
+  --forest-deep: #2d5c47;
+  --pine: #a9d1b4;
+  --honey: #e3b65c;
+  --terracotta: #e59268;
+  --on-forest: #f4efe2;
+  --tab-bg: rgba(26, 38, 32, .86);
+  --shadow: 0 14px 34px rgba(0, 0, 0, .35);
+  --shadow-soft: 0 4px 14px rgba(0, 0, 0, .25);
+  /* variables propres aux pages de checklist */
+  --green: #3f9a63;
+  --green-soft: #1f3a2b;
+  --red: #d0574f;
+  --red-soft: #3a2220;
+  --na: #b98b2c;
+  --na-soft: #3a311b;
+  --yellow: #d6a843;
+  --bot-bg: #1f2d26;
+}
+
+/* ---------- Fond papier (grain léger) ---------- */
 body {
-  background:
-    radial-gradient(circle at 0 0, #e8eee2 0, transparent 42%),
-    linear-gradient(180deg, #f8f5ee, #f2eee5);
+  background-color: var(--page);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .3 0 0 0 0 .2 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    radial-gradient(circle at 0 0, rgba(140, 170, 120, .16), transparent 45%);
+  color: var(--ink);
 }
 
-/* Barre de marque en haut des pages secondaires */
+/* ---------- Barre de marque (pages secondaires) ---------- */
 .brandbar {
   display: flex;
   align-items: center;
@@ -26,17 +79,19 @@ body {
   gap: 12px;
   width: min(calc(100% - 32px), 800px);
   margin: 0 auto;
-  padding: 16px 0 0;
+  padding: max(14px, env(safe-area-inset-top)) 0 0;
 }
 .brandbar.wide { width: min(1180px, calc(100% - 28px)); }
-.brandbar .brand-home { display: block; line-height: 0; border-radius: 8px; }
-.brandbar .brand-home img { width: auto; height: clamp(32px, 8vw, 44px); }
+.brandbar.narrow { width: min(760px, calc(100% - 28px)); }
+.brand-home { display: block; line-height: 0; border-radius: 8px; }
+.brand-home img { width: auto; height: clamp(30px, 8vw, 40px); }
 .brandbar .back {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 8px 14px;
-  border: 1px solid var(--page-line);
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
   border-radius: 999px;
   color: var(--forest);
   background: var(--paper);
@@ -44,8 +99,179 @@ body {
   font-weight: 700;
   text-decoration: none;
   white-space: nowrap;
-  transition: background .15s ease;
 }
-.brandbar .back:hover { background: #eef2ea; }
-.brandbar a:focus-visible { outline: 3px solid #e4b748; outline-offset: 3px; }
-.brandbar.narrow { width: min(760px, calc(100% - 28px)); }
+.brandbar a:focus-visible, .theme-toggle:focus-visible, .tabbar a:focus-visible {
+  outline: 3px solid var(--honey);
+  outline-offset: 3px;
+}
+
+/* Logo : version crème en thème sombre */
+.logo-dark { display: none !important; }
+html[data-theme="dark"] .logo-light { display: none !important; }
+html[data-theme="dark"] .logo-dark { display: block !important; }
+
+/* ---------- Bouton mode sombre ---------- */
+.theme-toggle {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--forest);
+  background: var(--paper);
+  box-shadow: var(--shadow-soft);
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.theme-toggle svg { width: 20px; height: 20px; }
+.theme-toggle .icon-sun { display: none; }
+html[data-theme="dark"] .theme-toggle .icon-sun { display: block; }
+html[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+
+/* ---------- Barre d'onglets en bas d'écran ---------- */
+body.has-tabbar { padding-bottom: calc(86px + env(safe-area-inset-bottom)); }
+.tabbar {
+  position: fixed;
+  z-index: 50;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 6px max(8px, env(safe-area-inset-right)) max(6px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
+  border-top: 1px solid var(--line);
+  background: var(--tab-bg);
+  -webkit-backdrop-filter: saturate(160%) blur(16px);
+  backdrop-filter: saturate(160%) blur(16px);
+}
+.tabbar a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-height: 52px;
+  border-radius: 14px;
+  color: var(--muted);
+  font-size: .7rem;
+  font-weight: 700;
+  letter-spacing: .01em;
+  text-decoration: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.tabbar svg { width: 23px; height: 23px; }
+.tabbar a[aria-current="page"] { color: var(--forest); }
+.tabbar a[aria-current="page"] svg { stroke-width: 2.3; }
+.tabbar a:active { background: var(--sage); }
+@media (min-width: 700px) {
+  .tabbar {
+    left: 50%;
+    right: auto;
+    bottom: 16px;
+    width: 440px;
+    transform: translateX(-50%);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    box-shadow: var(--shadow);
+    padding: 4px 10px;
+  }
+  body.has-tabbar { padding-bottom: 104px; }
+}
+
+/* ---------- Widget météo & jardin ---------- */
+.wx { display: grid; gap: 14px; }
+.wx-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.wx-head h2 { margin: 0; font-family: var(--serif); font-size: 1.3rem; font-weight: 700; color: var(--ink); }
+.wx-place { color: var(--muted); font-size: .8rem; font-weight: 600; }
+.wx-now { display: flex; align-items: center; gap: 12px; }
+.wx-now .wx-icon { font-size: 2.4rem; line-height: 1; }
+.wx-temp { font-family: var(--serif); font-size: 2.6rem; line-height: 1; color: var(--ink); }
+.wx-desc { color: var(--muted); font-size: .92rem; line-height: 1.3; }
+.wx-days { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 0; padding: 0; list-style: none; }
+.wx-days li {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  padding: 9px 4px;
+  border-radius: 14px;
+  background: var(--paper-2);
+  font-size: .8rem;
+  color: var(--muted);
+}
+.wx-days .d { font-weight: 800; color: var(--ink); }
+.wx-days .i { font-size: 1.35rem; line-height: 1.3; }
+.wx-days .t { font-variant-numeric: tabular-nums; }
+.wx-days .t b { color: var(--ink); }
+.wx-alert {
+  display: flex;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  color: #8f2d2d;
+  background: #fbe9e6;
+  font-size: .88rem;
+  line-height: 1.4;
+}
+.wx-tip { padding: 12px 14px; border-radius: 14px; background: var(--sage); color: var(--ink); font-size: .88rem; line-height: 1.45; }
+.wx-tip strong { display: block; margin-bottom: 3px; color: var(--forest); font-size: .8rem; letter-spacing: .04em; text-transform: uppercase; }
+.wx-tip p { margin: 0; }
+.wx-muted { margin: 0; color: var(--muted); font-size: .9rem; font-style: italic; }
+html[data-theme="dark"] .wx-alert { color: #f3c2b8; background: #3a2220; }
+
+/* =========================================================================
+   Thème sombre : ajustements des pages qui ont des couleurs écrites en dur
+   ========================================================================= */
+html[data-theme="dark"] body { background-color: var(--page); }
+
+/* Cartes génériques (rituels, guide, histoire) */
+html[data-theme="dark"] .mode-card,
+html[data-theme="dark"] .card,
+html[data-theme="dark"] .chapter,
+html[data-theme="dark"] section,
+html[data-theme="dark"] .actions { border-color: var(--line); }
+html[data-theme="dark"] .mode-icon,
+html[data-theme="dark"] .room-icon,
+html[data-theme="dark"] .icon { background: var(--sage); }
+html[data-theme="dark"] .tag,
+html[data-theme="dark"] .distance { color: var(--forest); background: var(--sage); }
+
+/* Checklist complète */
+html[data-theme="dark"] .page > header { background: linear-gradient(125deg, #1d3a2d, #2b5644); }
+html[data-theme="dark"] body.is-ready { background: var(--page); }
+html[data-theme="dark"] body.is-ready .page > header { background: linear-gradient(125deg, #1f5a36, #2f7b4b); }
+html[data-theme="dark"] .task { background: var(--paper-2); }
+html[data-theme="dark"] .task[data-state="ok"] { border-color: #2f6b47; background: #1c3125; }
+html[data-theme="dark"] .task[data-state="ko"] { border-color: #6d3330; background: #2e1f1d; }
+html[data-theme="dark"] .task[data-state="na"] { border-color: #6b5626; background: #2c281a; }
+html[data-theme="dark"] .choice { color: var(--muted); border-color: var(--line); background: var(--paper); }
+html[data-theme="dark"] .choice[aria-pressed="true"] { color: #fff; }
+html[data-theme="dark"] .button { color: var(--forest); border-color: var(--line); background: var(--paper-2); }
+html[data-theme="dark"] .button.primary { color: var(--on-forest); border-color: var(--forest-deep); background: var(--forest-deep); }
+html[data-theme="dark"] .all-done { color: #bfe6c9; }
+
+/* Mode guidé */
+html[data-theme="dark"] body.ready { background: var(--page); }
+html[data-theme="dark"] .answer { color: var(--ink); border-color: var(--line); background: var(--paper-2); }
+html[data-theme="dark"] .answer.ok:hover { background: #1c3125; }
+html[data-theme="dark"] .answer.ko:hover { background: #2e1f1d; }
+html[data-theme="dark"] .answer.na:hover { background: #2c281a; }
+html[data-theme="dark"] .restart { color: var(--forest); border-color: var(--line); background: var(--paper); }
+html[data-theme="dark"] .progress { background: var(--line); }
+html[data-theme="dark"] .pill { color: var(--ink); background: var(--paper-2); }
+html[data-theme="dark"] .pill.ok { color: #bfe6c9; background: #1c3125; }
+html[data-theme="dark"] .pill.ko { color: #f3c2b8; background: #3a2220; }
+html[data-theme="dark"] .result .primary,
+html[data-theme="dark"] .action-btn { color: var(--on-forest); background: var(--forest-deep); }
+
+/* Mode Assistant */
+html[data-theme="dark"] .msg.user .bubble { color: var(--on-forest); background: var(--forest-deep); }
+html[data-theme="dark"] .answer.ok { color: #7fd09b; }
+html[data-theme="dark"] .answer.ko { color: #f08a80; }
+html[data-theme="dark"] .answer.na { color: #e3b65c; }
+html[data-theme="dark"] .summary-box { border-color: var(--line); background: var(--paper-2); }
+html[data-theme="dark"] .summary-box h3 { color: var(--forest); }
