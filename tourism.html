@@ -51,12 +51,10 @@
     .card a { color: var(--forest); font-weight: 700; }
     .section-title { margin: 36px 0 14px; font-family: var(--serif); font-size: 1.15rem; font-style: italic; font-weight: 400; color: var(--muted); }
     .section-title:first-of-type { margin-top: 0; }
-    .practical { border-left: 4px solid var(--honey); }
-    .practical address { font-style: normal; color: var(--ink); line-height: 1.55; margin-bottom: 14px; }
-    .call {
-      display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 18px;
-      border-radius: 999px; color: var(--on-forest) !important; background: var(--forest-deep);
-      text-decoration: none; font-weight: 800;
+    .hike { border-left: 4px solid var(--terracotta); }
+    .go {
+      display: inline-flex; align-items: center; min-height: 46px; padding: 0 18px; border-radius: 999px;
+      color: var(--on-forest) !important; background: var(--forest-deep); font-weight: 800; text-decoration: none;
     }
     .note { margin: 28px 0 0; color: var(--muted); font-size: .85rem; line-height: 1.5; }
 
@@ -74,24 +72,25 @@
 
   <main>
     <h1>Autour de la maison</h1>
-    <p class="intro">Les incontournables de l'Eure-et-Loir et du Perche, à moins d'une heure de route de Chapelle-Royale.</p>
+    <p class="intro">D'abord à pied depuis la maison, puis les villes et villages alentour, du plus proche au plus loin. Tout est à moins d'une heure de route.</p>
 
-    <article class="card wide practical">
-      <h2>ℹ️ Office de tourisme</h2>
-      <p>Le plus proche est le <strong>bureau d'information touristique de Brou</strong>, à une quinzaine de minutes : cartes de randonnée, idées de sorties et agenda des animations.</p>
-      <address>Rue de la Chevalerie<br>28160 Brou</address>
-      <a class="call" href="tel:+33237470112">📞 02 37 47 01 12</a>
-      <p class="note">Les horaires changent selon la saison : appelez avant de passer.</p>
-    </article>
-
-    <h2 class="section-title">Tout près</h2>
+    <h2 class="section-title">À pied depuis la maison</h2>
     <div class="grid">
-      <article class="card wide">
-        <h2>🥾 À pied depuis la maison</h2>
+      <article class="card wide hike">
+        <h2>🥾 La boucle de la Gevraisière</h2>
         <span class="distance">4,9 km · ~1 h 15 · presque plat</span>
-        <p>La boucle de la Gevraisière part de la maison et y revient. Carte, position GPS et tracé à télécharger : <a href="rando.html">voir la balade</a>.</p>
+        <p>Une balade qui part de la maison et y revient, dans la campagne autour du hameau. Carte IGN, position GPS, carte hors ligne et tracé à télécharger.</p>
+        <a class="go" href="rando.html">Voir la balade →</a>
       </article>
 
+      <article class="card wide">
+        <h2>🎪 À Chapelle-Royale</h2>
+        <p>Le village organise quelques rendez-vous dans l'année, dont <strong>La Capellarienne</strong> (randonnées pédestres et VTT) et un <strong>marché de Noël</strong>. Dates dans l'<a href="https://www.parc-naturel-perche.fr/voir-faire/agenda-du-perche" target="_blank" rel="noopener">agenda du Perche</a>.</p>
+      </article>
+    </div>
+
+    <h2 class="section-title">Villes et villages alentour</h2>
+    <div class="grid">
       <article class="card">
         <h2>🧺 Brou</h2>
         <span class="distance">~14 km · 15 min</span>
@@ -107,18 +106,31 @@
         <span class="distance">~20 km · 25 min</span>
         <p>Château entouré de jardins, avec des communs du XVI<sup>e</sup> siècle.</p>
         <ul>
-          <li><strong>Visites :</strong> certains jours seulement, parfois en compagnie des propriétaires. Dates à vérifier auprès de l'office de tourisme.</li>
+          <li><strong>Visites :</strong> certains jours seulement, parfois en compagnie des propriétaires. Dates à vérifier avant de venir.</li>
         </ul>
       </article>
 
-      <article class="card wide">
-        <h2>🥾 À Chapelle-Royale</h2>
-        <p>Le village organise quelques rendez-vous dans l'année, dont <strong>La Capellarienne</strong> (randonnées pédestres et VTT) et un <strong>marché de Noël</strong>. Dates dans l'<a href="https://www.parc-naturel-perche.fr/voir-faire/agenda-du-perche" target="_blank" rel="noopener">agenda du Perche</a>.</p>
+      <article class="card">
+        <h2>🌳 Le Perche</h2>
+        <span class="distance">~25 à 35 km</span>
+        <p>Le Parc naturel régional du Perche, tout proche : bocage vallonné, forêts et manoirs.</p>
+        <ul>
+          <li><strong>Thiron-Gardais (~24 km) :</strong> le Collège royal et militaire, restauré par Stéphane Bern, et l'ancienne abbaye de Tiron.</li>
+          <li><strong>Nogent-le-Rotrou (~32 km) :</strong> le château Saint-Jean des comtes du Perche domine la ville.</li>
+          <li><strong>Randonnées :</strong> nombreux sentiers en forêt et marchés de producteurs.</li>
+        </ul>
       </article>
-    </div>
 
-    <h2 class="section-title">Dans les environs</h2>
-    <div class="grid">
+      <article class="card">
+        <h2>📖 Illiers-Combray</h2>
+        <span class="distance">~28 km · 30 min</span>
+        <p>Le village où Marcel Proust passait ses vacances d'enfance, devenu le « Combray » d'<em>À la recherche du temps perdu</em>. Illiers a d'ailleurs ajouté « Combray » à son nom en 1971.</p>
+        <ul>
+          <li><strong>La maison de Tante Léonie :</strong> musée Marcel Proust, rouvert après rénovation avec un parcours agrandi.</li>
+          <li><strong>Le Pré Catelan :</strong> jardin créé par l'oncle de l'écrivain, le « parc de Swann » du roman. Classé monument historique et labellisé Jardin remarquable. Entrée libre.</li>
+        </ul>
+      </article>
+
       <article class="card">
         <h2>🏰 Châteaudun</h2>
         <span class="distance">~30 km · 30 min</span>
@@ -140,27 +152,6 @@
         </ul>
       </article>
 
-      <article class="card">
-        <h2>📖 Illiers-Combray</h2>
-        <span class="distance">~28 km · 30 min</span>
-        <p>Le village où Marcel Proust passait ses vacances d'enfance, devenu le « Combray » d'<em>À la recherche du temps perdu</em>. Illiers a d'ailleurs ajouté « Combray » à son nom en 1971.</p>
-        <ul>
-          <li><strong>La maison de Tante Léonie :</strong> musée Marcel Proust, rouvert après rénovation avec un parcours agrandi.</li>
-          <li><strong>Le Pré Catelan :</strong> jardin créé par l'oncle de l'écrivain, le « parc de Swann » du roman. Classé monument historique et labellisé Jardin remarquable. Entrée libre.</li>
-        </ul>
-      </article>
-
-      <article class="card">
-        <h2>🌳 Le Perche</h2>
-        <span class="distance">~25 à 35 km</span>
-        <p>Le Parc naturel régional du Perche, tout proche : bocage vallonné, forêts et manoirs.</p>
-        <ul>
-          <li><strong>Thiron-Gardais (~24 km) :</strong> le Collège royal et militaire, restauré par Stéphane Bern, et l'ancienne abbaye de Tiron.</li>
-          <li><strong>Nogent-le-Rotrou (~32 km) :</strong> le château Saint-Jean des comtes du Perche domine la ville.</li>
-          <li><strong>Randonnées :</strong> nombreux sentiers en forêt et marchés de producteurs.</li>
-        </ul>
-      </article>
-
       <article class="card wide">
         <h2>⛪ Chartres</h2>
         <span class="distance">~58 km · 55 min · un peu plus loin, mais incontournable</span>
@@ -177,9 +168,9 @@
   </main>
   <nav class="tabbar" aria-label="Navigation principale">
     <a href="index.html"><svg aria-hidden="true"><use href="img/icons.svg#i-home"/></svg>Accueil</a>
+    <a href="rando.html"><svg aria-hidden="true"><use href="img/icons.svg#i-map"/></svg>Balade</a>
     <a href="tourism.html" aria-current="page"><svg aria-hidden="true"><use href="img/icons.svg#i-compass"/></svg>Autour</a>
     <a href="histoire.html"><svg aria-hidden="true"><use href="img/icons.svg#i-book"/></svg>Histoire</a>
-    <a href="checkout-options.html"><svg aria-hidden="true"><use href="img/icons.svg#i-key"/></svg>Départ</a>
   </nav>
   <script src="site.js"></script>
 </body>
