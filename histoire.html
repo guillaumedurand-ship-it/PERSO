@@ -13,6 +13,7 @@
   <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
   <script>(function(){var t;try{t=localStorage.getItem('gevraisiere-theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)})()</script>
   <title>Histoire de La Gevraisière</title>
+  <meta name="description" content="La Gevraisière, ancienne ferme du Perche-Gouët : première trace sur le cadastre de 1838, origine du nom.">
   <style>
     :root {
       --forest: #173e36;
@@ -54,7 +55,7 @@
 
     h1 {
       margin: 0 0 40px;
-      font-family: Georgia, "Times New Roman", serif;
+      font-family: var(--serif);
       font-size: clamp(2.2rem, 8vw, 4rem);
       line-height: 1.1;
       letter-spacing: -.04em;
@@ -72,7 +73,7 @@
 
     .chapter h2 {
       margin: 0 0 16px;
-      font-family: Georgia, "Times New Roman", serif;
+      font-family: var(--serif);
       font-size: 1.5rem;
       color: var(--forest-light);
     }
@@ -105,6 +106,60 @@
       background: #e6f0e6;
     }
 
+
+    .lede { margin: -24px 0 32px; color: var(--muted); font-size: 1.08rem; line-height: 1.55; }
+
+    /* Première trace : le cadastre de 1838 */
+    .first-trace { padding: 0; overflow: hidden; }
+    .first-trace .head { padding: 26px 28px 0; }
+    .first-trace .badge {
+      display: inline-flex; align-items: baseline; gap: 10px; margin-bottom: 10px;
+      padding: 6px 14px; border-radius: 999px; color: var(--on-forest); background: var(--forest-deep);
+      font-size: .8rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase;
+    }
+    .first-trace .badge b { font-family: var(--serif); font-size: 1.25rem; letter-spacing: 0; }
+    .plan-figure { margin: 18px 0 0; }
+    .plan-open { display: block; width: 100%; padding: 0; border: 0; background: #efe6d2; cursor: zoom-in; position: relative; }
+    .plan-open img { display: block; width: 100%; height: auto; }
+    .plan-open .zoom-hint {
+      position: absolute; right: 12px; bottom: 12px; padding: 8px 14px; border-radius: 999px;
+      color: #fff; background: rgba(31, 51, 41, .82); font: 700 .85rem/1 var(--sans);
+    }
+    .plan-figure figcaption { padding: 14px 28px 26px; color: var(--muted); font-size: .9rem; line-height: 1.5; }
+    .plan-figure figcaption strong { color: var(--ink); }
+
+    /* Plan en plein écran */
+    .plan-dialog { width: 100vw; max-width: 100vw; height: 100dvh; max-height: 100dvh; margin: 0; padding: 0; border: 0; background: #1d1a15; }
+    .plan-dialog::backdrop { background: rgba(0, 0, 0, .7); }
+    .plan-scroll { width: 100%; height: 100%; overflow: auto; -webkit-overflow-scrolling: touch; }
+    .plan-scroll img { display: block; width: 1800px; max-width: none; height: auto; }
+    .plan-close {
+      position: fixed; z-index: 2; top: max(14px, env(safe-area-inset-top)); right: 14px;
+      min-height: 44px; padding: 0 18px; border: 0; border-radius: 999px;
+      color: #1f3329; background: #fffcf5; font: 800 .95rem/1 var(--sans); box-shadow: 0 4px 14px rgba(0,0,0,.35); cursor: pointer;
+    }
+    .plan-help { position: fixed; z-index: 2; left: 14px; bottom: max(14px, env(safe-area-inset-bottom)); margin: 0; padding: 8px 12px; border-radius: 999px; color: #fff; background: rgba(0,0,0,.55); font: 600 .8rem/1.2 var(--sans); }
+
+    /* Frise */
+    .timeline { margin: 0; padding: 0; list-style: none; position: relative; }
+    .timeline::before { content: ""; position: absolute; left: 70px; top: 6px; bottom: 6px; width: 2px; background: var(--line); }
+    .timeline li { display: grid; grid-template-columns: 58px 1fr; gap: 26px; padding: 0 0 18px; position: relative; }
+    .timeline li:last-child { padding-bottom: 0; }
+    .timeline li::before { content: ""; position: absolute; left: 65px; top: 7px; width: 12px; height: 12px; border-radius: 50%; background: var(--paper); border: 2px solid var(--forest); }
+    .timeline .when { font-family: var(--serif); font-weight: 700; color: var(--forest); text-align: right; line-height: 1.5; }
+    .timeline .what { line-height: 1.5; color: var(--ink); }
+    .timeline li.key::before { background: var(--terracotta); border-color: var(--terracotta); width: 16px; height: 16px; left: 63px; top: 5px; }
+    .timeline li.key .when { color: var(--terracotta); }
+    .timeline li.key .what strong { color: var(--terracotta); }
+
+    .chapter ul { margin: 0 0 16px; padding-left: 20px; }
+    .chapter li { margin-bottom: 8px; }
+    .chapter a { color: var(--forest); font-weight: 700; }
+    .status { display: inline-block; margin-right: 6px; padding: 1px 8px; border-radius: 999px; font-size: .75rem; font-weight: 800; vertical-align: 2px; }
+    .status.sure { color: var(--forest); background: var(--sage); }
+    .status.hypo { color: var(--terracotta); background: color-mix(in srgb, var(--terracotta) 14%, transparent); }
+    .sources { font-size: .9rem !important; color: var(--muted) !important; }
+
     @media (min-width: 620px) {
       main { padding-top: 40px; }
       .chapter { padding: 40px; }
@@ -120,57 +175,98 @@
   <main>
     <p class="eyebrow">Un peu d'histoire</p>
     <h1>Aux origines de<br>La Gevraisière</h1>
+    <p class="lede">Une ancienne ferme du Perche-Gouët, déjà dessinée sur le cadastre de 1838.</p>
 
-    <div class="chapter">
-      <h2>Une ancienne ferme du Perche-Gouët</h2>
-      <p>
-        La Gevraisière est une ancienne ferme. Son nom suit un modèle très répandu dans le Perche et l'Ouest de la France :
-        un nom de famille suivi du suffixe <strong>« -ière »</strong> (du latin <em>‑aria</em>), qui désigne
-        « la terre de… » ou « la ferme de… ». La même commune en compte d'autres, comme <em>la Houssinière</em>.
-      </p>
-      <p>
-        Beaucoup de ces fermes isolées sont nées des défrichements du Moyen Âge, lorsque bois et landes
-        ont été mis en culture par des familles qui ont laissé leur nom aux lieux.
-      </p>
-    </div>
+    <section class="chapter first-trace" aria-labelledby="trace-title">
+      <div class="head">
+        <span class="badge">Première trace <b>1838</b></span>
+        <h2 id="trace-title">Sur le cadastre napoléonien</h2>
+        <p>La plus ancienne mention connue de la maison est le <strong>cadastre napoléonien de 1838</strong>. Sur le plan de La Chapelle-Royale, le hameau est écrit <strong>« la Gevrésière »</strong>, avec ses bâtiments déjà en place au bord du chemin, entre les fermes voisines de la Belvindière et du Bardeau.</p>
+        <p>Les bâtiments existaient donc avant 1838. Leur date de construction reste à découvrir.</p>
+      </div>
+      <figure class="plan-figure">
+        <button class="plan-open" type="button" id="plan-open" aria-label="Voir le plan de 1838 en plein écran">
+          <img src="img/cadastre-1838-gevresiere.jpg" width="820" height="700" alt="Extrait du cadastre de 1838 : la Gevrésière, ses bâtiments et le chemin qui la longe">
+          <span class="zoom-hint">🔍 Voir le plan entier</span>
+        </button>
+        <figcaption><strong>Cadastre napoléonien, 1838.</strong> La Chapelle-Royale, section A n° 1, plan parcellaire du lieu-dit « la Belvindière ». Extrait autour de la Gevrésière.</figcaption>
+      </figure>
+    </section>
 
-    <div class="chapter">
-      <h2>Gevrais, Gervais… ou Gevrésière ?</h2>
-      <p>
-        Le nom pourrait venir de <em>Gervais</em>. Dans les parlers de l'Ouest, le <em>r</em> change parfois de place
-        dans un mot (on dit « berouette » pour « brouette ») : <em>Gervais</em> aurait pu devenir <em>Gevrais</em>,
-        et la Gevraisière serait alors « la terre des Gervais ». C'est une hypothèse, pas une certitude.
-      </p>
-      <p>
-        Certains vieux documents écrivent d'ailleurs <strong>« Gevrésière »</strong>. Les deux graphies se prononcent
-        de la même façon : le nom s'est d'abord transmis à l'oral, et son orthographe a longtemps varié selon
-        la main qui l'écrivait.
-      </p>
-      <p>
-        Pour en savoir plus, les formes anciennes du nom se cherchent dans le <em>Dictionnaire topographique
-        d'Eure-et-Loir</em> de Lucien Merlet (1861) et sur le cadastre napoléonien, consultable en ligne
-        sur le site des Archives départementales d'Eure-et-Loir.
-      </p>
-    </div>
+    <section class="chapter" aria-labelledby="dates-title">
+      <h2 id="dates-title">Quelques repères</h2>
+      <ol class="timeline">
+        <li><span class="when">v. 1050</span><span class="what">Guillaume Gouët réunit les cinq baronnies du Perche-Gouët : La Bazoche, Montmirail, Authon, Alluyes et Brou.</span></li>
+        <li><span class="when">1105</span><span class="what">Premiers seigneurs connus de Chapelle-Royale, Herbert et Hugues : la paroisse est déjà organisée.</span></li>
+        <li><span class="when">1790</span><span class="what">La commune rejoint le canton de La Bazoche-Gouët. Pendant la Révolution, elle s'appelle Chapelle-sur-Yerre.</span></li>
+        <li class="key"><span class="when">1838</span><span class="what"><strong>Première trace : « la Gevrésière » sur le cadastre napoléonien.</strong></span></li>
+        <li><span class="when">1884</span><span class="what">Un partage devant notaire organise la cour, le puits et la mare entre deux maisons voisines.</span></li>
+        <li><span class="when">1978</span><span class="what">Remembrement : les parcelles changent de numérotation.</span></li>
+        <li><span class="when">Auj.</span><span class="what">Le bâti est classé « patrimoine bâti à protéger » par les règles d'urbanisme de la commune, et ses haies sont protégées.</span></li>
+      </ol>
+    </section>
 
-    <div class="chapter">
-      <h2>Au cœur du Perche-Gouët</h2>
-      <p>
-        Le Perche-Gouët doit son nom à la famille Gouët, seigneurs du lieu au XI<sup>e</sup> siècle. Il réunissait
-        cinq baronnies : Alluyes, Brou, Authon, Montmirail et La Bazoche-Gouët.
-      </p>
-      <p>
-        Petit clin d'œil : pendant la Révolution, à une époque où l'on effaçait volontiers les références royales,
-        la commune s'est appelée <strong>Chapelle-sur-Yerre</strong>.
-      </p>
-    </div>
+    <section class="chapter" aria-labelledby="hameau-title">
+      <h2 id="hameau-title">Un petit hameau à plusieurs feux</h2>
+      <p>Un acte de partage du <strong>23 mars 1884</strong>, passé chez un notaire de La Bazoche-Gouët, montre qu'il y avait déjà deux maisons distinctes. Elles se partageaient une cour, un puits et une mare, cette dernière « pour laver seulement ». L'acte mentionne aussi une grange, un fournil et un « gros poirier de billard ».</p>
+      <p>C'est le vocabulaire d'un petit écart agricole partagé entre plusieurs ménages, pas celui d'un grand domaine. La maison en garde la trace : pièce à cheminée, ancien fournil, laiterie, cave, puits, mare et colombages, le programme typique d'une petite exploitation de polyculture et d'élevage du Perche aux XVIII<sup>e</sup> et XIX<sup>e</sup> siècles.</p>
+    </section>
+
+    <section class="chapter" aria-labelledby="nom-title">
+      <h2 id="nom-title">D'où vient le nom ?</h2>
+      <p>Le nom s'écrit de plusieurs façons, qui se prononcent toutes de la même manière :</p>
+      <ul>
+        <li><strong>la Gevrésière</strong> sur le cadastre de 1838 ;</li>
+        <li><strong>la Gevresière</strong> dans les actes notariés, la forme officielle ;</li>
+        <li><strong>la Gevraisière</strong>, la graphie d'usage d'aujourd'hui.</li>
+      </ul>
+      <p><span class="status sure">Sûr</span>La structure du nom : un radical suivi du suffixe <strong>« ‑ière »</strong>, le plus répandu dans les noms de fermes du Perche. Il désigne la terre ou la ferme tenue par une famille. Les voisines suivent le même modèle : la Belvindière, la Laurencière (« chez Laurent »), la Coltière, la Houssinière.</p>
+      <p><span class="status hypo">Hypothèse</span>Le radical <em>Gevres‑</em> viendrait d'un <strong>nom de famille</strong> de type Gevrès ou Gesvret, dont une variante, <em>Gevrese</em>, colle presque lettre pour lettre à <em>Gevres‑ière</em>. D'autres « Gevraisière » existent dans l'Orne et la Manche, ce qui va dans le sens d'un patronyme de l'Ouest. Une piste moins probable renvoie au <em>genévrier</em> (ancien français <em>genevre</em>).</p>
+      <p>Les noms de ce type se sont surtout formés entre le XII<sup>e</sup> et le XVI<sup>e</sup> siècle, quand les fermes ont pris le nom de leurs exploitants. Sans mention plus ancienne que 1838, on ne peut pas dater plus précisément.</p>
+    </section>
+
+    <section class="chapter" aria-labelledby="perche-title">
+      <h2 id="perche-title">Au cœur du Perche-Gouët</h2>
+      <p>Chapelle-Royale est une paroisse ancienne du Perche-Gouët, entre La Bazoche-Gouët et Brou, traversée par la rivière l'Yerre. En 1105 déjà, ses seigneurs Herbert et Hugues reconnaissaient leurs torts envers les moines de Saint-Père de Chartres, dont ils avaient fait brûler les maisons et le moulin à Chapelle-Royale.</p>
+      <p>Tournée vers La Bazoche-Gouët, dont elle dépend à partir de 1790, la commune y fait naturellement passer ses actes : c'est chez un notaire de La Bazoche qu'est signé le partage de 1884.</p>
+    </section>
+
+    <section class="chapter" aria-labelledby="plus-title">
+      <h2 id="plus-title">Pour en savoir plus</h2>
+      <ul>
+        <li><strong>Le dictionnaire de Merlet</strong> (<em>Dictionnaire topographique d'Eure-et-Loir</em>, 1861) donnerait les formes anciennes du nom, s'il le cite.</li>
+        <li><strong>Les registres paroissiaux</strong> de Chapelle-Royale, aux <a href="https://archives28.fr" target="_blank" rel="noopener">Archives d'Eure-et-Loir</a> : la mention « demeurant à la Gevresière » y serait souvent la plus ancienne trace d'un hameau.</li>
+        <li><strong>La carte d'état-major (vers 1840)</strong>, à comparer avec la carte actuelle sur <a href="https://remonterletemps.ign.fr" target="_blank" rel="noopener">Remonter le temps</a> (IGN).</li>
+      </ul>
+      <p class="sources">Sources : cadastre napoléonien de La Chapelle-Royale (1838) ; titres de propriété, dont l'acte de partage du 23 mars 1884 ; T. Thibault, <a href="https://archive.org/details/histoiredelabazo00thib" target="_blank" rel="noopener"><em>Histoire de La Bazoche-Gouët</em></a> (1885) ; Revue française de généalogie, fiche du nom Gesvret.</p>
+    </section>
   </main>
+
+  <dialog class="plan-dialog" id="plan-dialog" aria-label="Cadastre napoléonien de 1838, plan entier">
+    <button class="plan-close" type="button" id="plan-close">Fermer ✕</button>
+    <div class="plan-scroll" id="plan-scroll">
+      <img src="img/cadastre-1838.jpg" width="2000" height="1499" alt="Cadastre napoléonien de La Chapelle-Royale, 1838, section A : la Belvindière, le Bardeau et la Gevrésière" loading="lazy">
+    </div>
+    <p class="plan-help">Faites glisser pour explorer le plan</p>
+  </dialog>
   <script>
-    // Handle Escape key to go back
+    // Plan de 1838 en plein écran, centré sur la Gevrésière
+    const dialog = document.getElementById('plan-dialog');
+    const scroller = document.getElementById('plan-scroll');
+    document.getElementById('plan-open').addEventListener('click', () => {
+      dialog.showModal();
+      const img = scroller.querySelector('img');
+      const center = () => {
+        const k = img.clientWidth / 2000; // position de la Gevrésière sur le plan d'origine
+        scroller.scrollLeft = 720 * k - scroller.clientWidth / 2;
+        scroller.scrollTop = 960 * k - scroller.clientHeight / 2;
+      };
+      if (img.complete) center(); else img.addEventListener('load', center, { once: true });
+    });
+    document.getElementById('plan-close').addEventListener('click', () => dialog.close());
+    // Échap : ferme le plan s'il est ouvert, sinon retour à l'accueil
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        window.location.href = 'index.html';
-      }
+      if (e.key === 'Escape' && !dialog.open) window.location.href = 'index.html';
     });
   </script>
   <nav class="tabbar" aria-label="Navigation principale">
