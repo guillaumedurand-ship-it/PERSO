@@ -1,6 +1,6 @@
 // Chemins relatifs à l'emplacement de sw.js : le site fonctionne hors ligne
 // qu'il soit servi à la racine ou sous un sous-dossier (GitHub Pages).
-const CACHE_NAME = 'gevraisiere-v11';
+const CACHE_NAME = 'gevraisiere-v12';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -26,6 +26,8 @@ const ASSETS_TO_CACHE = [
   './img/apple-touch-icon.png',
   './img/favicon-32.png',
   './img/icons.svg',
+  './img/cadastre-1838.jpg',
+  './img/cadastre-1838-gevresiere.jpg',
   './rando.html',
   './rando.js',
   './rando-data.js',
